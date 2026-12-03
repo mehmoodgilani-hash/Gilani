@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gilanis Plaza | Commercial Building, DHA Phase V Islamabad</title>
+<meta name="description" content="Gilanis Plaza: a basement + ground + 5 storey commercial building on a corner plot at Street 2A and Commercial Road-1, DHA Phase V, Islamabad. Retail and office space.">
+<style>
+  :root{
+    --ink:#14202e; --ink-2:#22354a; --sand:#f4efe6; --paper:#fbf9f5;
+    --brass:#b8873b; --brass-2:#d6a85c; --muted:#6b7684; --line:#e3ddd2;
+    --glass:#9fc3d6; --radius:14px;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(20,32,46,.94);backdrop-filter:blur(8px);color:#fff}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:var(--serif);font-size:1.3rem;letter-spacing:.5px;text-decoration:none}
+  .logo span{color:var(--brass-2)}
+  .nav ul{list-style:none;display:flex;gap:26px}
+  .nav ul a{text-decoration:none;font-size:.92rem;opacity:.85}
+  .nav ul a:hover{opacity:1;color:var(--brass-2)}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+  @media(max-width:760px){
+    .menu-btn{display:block}
+    .nav ul{display:none;position:absolute;top:60px;left:0;right:0;background:var(--ink);flex-direction:column;gap:0;padding:8px 0}
+    .nav ul.open{display:flex}
+    .nav ul a{display:block;padding:12px 20px}
+  }
+
+  /* Hero */
+  .hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 100%);color:#fff;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:70px}
+  .eyebrow{color:var(--brass-2);text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:600}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;margin:14px 0 18px}
+  .hero p.lead{font-size:1.08rem;opacity:.85;max-width:520px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-block;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:.2s}
+  .btn.primary{background:var(--brass);color:#fff}
+  .btn.primary:hover{background:var(--brass-2)}
+  .btn.ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+  .btn.ghost:hover{border-color:#fff}
+  .hero-art svg{width:100%;height:auto;max-height:480px}
+  @media(max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:44px;padding-bottom:44px}
+    .hero-art{order:-1;max-width:360px;margin:0 auto}
+  }
+
+  /* Facts strip */
+  .facts{background:var(--sand);border-bottom:1px solid var(--line)}
+  .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+  .fact{padding:26px 10px}
+  .fact b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:400;color:var(--ink)}
+  .fact small{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:1px}
+  @media(max-width:640px){.facts .wrap{grid-template-columns:repeat(2,1fr)}}
+
+  /* Sections */
+  section{padding:80px 0}
+  section h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.5vw,2.5rem);margin:10px 0 16px;line-height:1.2}
+  .intro{max-width:680px;color:var(--muted);font-size:1.05rem}
+  .grid{display:grid;gap:22px;margin-top:40px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin-bottom:6px}
+  .card .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+  .card ul{list-style:none;margin-top:14px}
+  .card li{padding:7px 0;border-top:1px solid var(--line);font-size:.95rem;display:flex;justify-content:space-between;gap:12px}
+  .card li span:last-child{color:var(--muted);text-align:right}
+
+  /* Location */
+  .loc{background:var(--ink);color:#fff}
+  .loc .intro{color:rgba(255,255,255,.75)}
+  .site-plan{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px}
+  .site-plan svg{width:100%;height:auto}
+  .loc-points{list-style:none}
+  .loc-points li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .loc-points b{display:block;color:var(--brass-2);font-weight:600}
+
+  /* Progress */
+  .timeline{list-style:none;margin-top:40px;position:relative}
+  .timeline:before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .timeline li{position:relative;padding:0 0 30px 52px}
+  .timeline li:before{content:"";position:absolute;left:6px;top:4px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+  .timeline li.done:before{background:var(--brass);border-color:var(--brass)}
+  .timeline li.now:before{background:#fff;border:6px solid var(--brass)}
+  .timeline h4{font-size:1.05rem}
+  .timeline .status{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .timeline li.done .status,.timeline li.now .status{color:var(--brass)}
+  .timeline p{color:var(--muted);font-size:.95rem}
+
+  /* Contact */
+  .contact{background:var(--sand)}
+  form{display:grid;gap:14px}
+  label{font-size:.85rem;font-weight:600}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;margin-top:5px}
+  textarea{min-height:110px;resize:vertical}
+  button.btn{border:0;cursor:pointer}
+  .form-note{font-size:.85rem;color:var(--muted)}
+  .contact-lines p{padding:10px 0;border-bottom:1px solid var(--line)}
+  .contact-lines b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.6);padding:30px 0;font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Gilanis <span>Plaza</span></a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <ul id="menu">
+      <li><a href="#about">The Building</a></li>
+      <li><a href="#spaces">Spaces</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#progress">Progress</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">DHA Phase V &middot; Islamabad</div>
+        <h1>A corner address for retail and business.</h1>
+        <p class="lead">Gilanis Plaza is a basement + ground + 5 storey commercial building on a corner plot. It has a fully glazed shopfront on Street 2A and its entrance on Commercial Road-1.</p>
+        <div class="cta">
+          <a href="#contact" class="btn primary">Register interest</a>
+          <a href="#spaces" class="btn ghost">View spaces</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 540" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="mull" width="19" height="40" patternUnits="userSpaceOnUse">
+              <rect width="19" height="40" fill="#5f88a3"/>
+              <rect x="0" width="2" height="40" fill="#1b2a3a"/>
+            </pattern>
+            <pattern id="mullS" width="20" height="40" patternUnits="userSpaceOnUse">
+              <rect width="20" height="40" fill="#4a6f88"/>
+              <rect x="0" width="2" height="40" fill="#16222f"/>
+            </pattern>
+            <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9ecf5"/><stop offset="1" stop-color="#8fb6cc"/>
+            </linearGradient>
+          </defs>
+
+          <!-- ground -->
+          <line x1="0" y1="470" x2="400" y2="470" stroke="#3a4e63" stroke-width="2"/>
+          <!-- basement (below ground) -->
+          <rect x="60" y="472" width="190" height="44" fill="none" stroke="#6b7f93" stroke-dasharray="5 5"/>
+          <text x="155" y="499" fill="#8ea2b5" font-size="11" text-anchor="middle" font-family="sans-serif">BASEMENT</text>
+
+          <!-- FRONT FACE (Street 2A) -->
+          <rect x="60" y="100" width="190" height="370" fill="#e8e2d6"/>
+          <!-- upper floors 1-5 -->
+          <g>
+            <rect x="72" y="113" width="166" height="40" fill="url(#mull)"/>
+            <rect x="72" y="173" width="166" height="40" fill="url(#mull)"/>
+            <rect x="72" y="233" width="166" height="40" fill="url(#mull)"/>
+            <rect x="72" y="293" width="166" height="40" fill="url(#mull)"/>
+            <rect x="72" y="353" width="166" height="40" fill="url(#mull)"/>
+          </g>
+          <!-- slab lines -->
+          <g stroke="#b8873b" stroke-width="3">
+            <line x1="56" y1="160" x2="254" y2="160"/>
+            <line x1="56" y1="220" x2="254" y2="220"/>
+            <line x1="56" y1="280" x2="254" y2="280"/>
+            <line x1="56" y1="340" x2="254" y2="340"/>
+            <line x1="56" y1="400" x2="254" y2="400"/>
+          </g>
+          <!-- glazed ground floor retail -->
+          <rect x="64" y="406" width="186" height="64" fill="url(#gf)"/>
+          <g stroke="#1b2a3a" stroke-width="2">
+            <line x1="110" y1="406" x2="110" y2="470"/><line x1="157" y1="406" x2="157" y2="470"/><line x1="204" y1="406" x2="204" y2="470"/>
+          </g>
+          <!-- parapet -->
+          <rect x="56" y="92" width="198" height="10" fill="#14202e"/>
+
+          <!-- SIDE FACE (Commercial Road-1) -->
+          <g transform="translate(250,470) skewY(-28)">
+            <rect x="0" y="-370" width="95" height="370" fill="#c9c1b2"/>
+            <rect x="10" y="-357" width="75" height="40" fill="url(#mullS)"/>
+            <rect x="10" y="-297" width="75" height="40" fill="url(#mullS)"/>
+            <rect x="10" y="-237" width="75" height="40" fill="url(#mullS)"/>
+            <rect x="10" y="-177" width="75" height="40" fill="url(#mullS)"/>
+            <rect x="10" y="-117" width="75" height="40" fill="url(#mullS)"/>
+            <g stroke="#9a7030" stroke-width="3">
+              <line x1="0" y1="-310" x2="99" y2="-310"/><line x1="0" y1="-250" x2="99" y2="-250"/>
+              <line x1="0" y1="-190" x2="99" y2="-190"/><line x1="0" y1="-130" x2="99" y2="-130"/>
+              <line x1="0" y1="-70" x2="99" y2="-70"/>
+            </g>
+            <!-- entrance -->
+            <rect x="52" y="-58" width="30" height="58" fill="#14202e"/>
+            <rect x="56" y="-54" width="22" height="54" fill="#b8873b" opacity=".85"/>
+            <rect x="0" y="-378" width="99" height="10" fill="#0e1722"/>
+          </g>
+
+          <!-- road labels -->
+          <text x="155" y="535" fill="#c9d4de" font-size="12" text-anchor="middle" font-family="sans-serif" letter-spacing="1">STREET 2A</text>
+          <text x="345" y="452" fill="#c9d4de" font-size="11" text-anchor="middle" font-family="sans-serif" letter-spacing="1" transform="rotate(-28 345 452)">COMM. ROAD-1</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>B + G + 5</b><small>Storeys</small></div>
+      <div class="fact"><b>Corner</b><small>Two road frontages</small></div>
+      <div class="fact"><b>34 ft</b><small>Glazed shopfront</small></div>
+      <div class="fact"><b>DHA V</b><small>Islamabad</small></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--brass)">The Building</div>
+      <h2>Designed around the corner.</h2>
+      <p class="intro">The plaza sits on corner Plot 1 where Street 2A meets Commercial Road-1. The full Street 2A side is a glass shopfront for retail. The stair and lobby core runs along the rear of the building, with the entrance on Commercial Road-1, so the shop floors stay open and easy to plan.</p>
+
+      <div class="grid g3">
+        <div class="card">
+          <div class="tag">Frontage</div>
+          <h3>Full-width shopfront</h3>
+          <p>The whole 34 ft Street 2A face of the ground floor is glass, so the retail unit can be seen clearly from the street.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Access</div>
+          <h3>Separate entrance</h3>
+          <p>A dedicated entrance and 4 ft passage lobby on Commercial Road-1 leads to an 8 ft staircase serving every floor.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Upper floors</div>
+          <h3>Extra floor area</h3>
+          <p>From the 1st floor up, a 3 ft slab projection on both road sides adds usable space to the upper floors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACES -->
+  <section id="spaces" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--brass)">Spaces</div>
+      <h2>Floor by floor.</h2>
+      <p class="intro">The areas below are approximate and taken from the current layout plan. They may change as the design is finalised.</p>
+
+      <div class="grid g3">
+        <div class="card">
+          <div class="tag">Ground floor</div>
+          <h3>Retail</h3>
+          <ul>
+            <li><span>Net area</span><span>~582 sq ft</span></li>
+            <li><span>Shop size</span><span>34 &times; 18 ft</span></li>
+            <li><span>Frontage</span><span>Street 2A, glazed</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="tag">1st floor</div>
+          <h3>Shop / office</h3>
+          <ul>
+            <li><span>Net area</span><span>~755 sq ft</span></li>
+            <li><span>Projection</span><span>3 ft, both roads</span></li>
+            <li><span>Access</span><span>Main stair core</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="tag">2nd &ndash; 5th floors</div>
+          <h3>Offices</h3>
+          <ul>
+            <li><span>Floors</span><span>4</span></li>
+            <li><span>Layout</span><span>Open plan</span></li>
+            <li><span>Areas</span><span>To be confirmed</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="form-note" style="margin-top:18px">A basement level is also planned. Its use and area will be confirmed with the structural design.</p>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location" class="loc">
+    <div class="wrap">
+      <div class="eyebrow">Location</div>
+      <h2>Corner Plot 1, DHA Phase V.</h2>
+      <p class="intro">The plaza fronts two roads, which gives it visibility and easy access from both directions.</p>
+
+      <div class="grid g2" style="align-items:center">
+        <div class="site-plan">
+          <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <!-- roads -->
+            <rect x="0" y="190" width="320" height="50" fill="#22354a"/>
+            <rect x="230" y="0" width="50" height="240" fill="#22354a"/>
+            <line x1="0" y1="215" x2="320" y2="215" stroke="#b8873b" stroke-dasharray="10 8"/>
+            <line x1="255" y1="0" x2="255" y2="240" stroke="#b8873b" stroke-dasharray="10 8"/>
+            <text x="110" y="232" fill="#c9d4de" font-size="11" text-anchor="middle" letter-spacing="1">STREET 2A</text>
+            <text x="268" y="95" fill="#c9d4de" font-size="11" text-anchor="middle" letter-spacing="1" transform="rotate(90 268 95)">COMMERCIAL ROAD-1</text>
+            <!-- neighbour plot -->
+            <rect x="20" y="60" width="90" height="120" fill="none" stroke="#3d5269" stroke-dasharray="4 4"/>
+            <text x="65" y="124" fill="#6b7f93" font-size="10" text-anchor="middle">Plot 2</text>
+            <!-- our plot -->
+            <rect x="115" y="60" width="110" height="120" fill="#b8873b" opacity=".9"/>
+            <rect x="115" y="60" width="110" height="34" fill="#14202e" opacity=".55"/>
+            <text x="170" y="81" fill="#fff" font-size="9" text-anchor="middle">STAIR + LOBBY</text>
+            <text x="170" y="140" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">PLOT 1</text>
+            <text x="170" y="156" fill="#fff" font-size="9" text-anchor="middle">GLAZED RETAIL</text>
+            <!-- entrance marker -->
+            <polygon points="225,72 238,78 225,84" fill="#fff"/>
+            <text x="170" y="196" fill="#fff" font-size="9" text-anchor="middle" opacity=".8">34 ft frontage</text>
+          </svg>
+        </div>
+        <ul class="loc-points">
+          <li><b>Address</b>Corner Plot 1, Street 2A, DHA Phase V, Islamabad</li>
+          <li><b>Two road frontages</b>Street 2A (shopfront) and Commercial Road-1 (entrance)</li>
+          <li><b>Commercial zone</b>Within DHA Phase V's commercial area</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="progress">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--brass)">Progress</div>
+      <h2>Where the project stands.</h2>
+      <p class="intro">We will update this section as the work moves ahead.</p>
+
+      <ul class="timeline">
+        <li class="done"><span class="status">Complete</span><h4>Layout plan</h4><p>The ground and 1st floor layout has been settled, with the stair core at the rear and the entrance on Commercial Road-1.</p></li>
+        <li class="now"><span class="status">In progress</span><h4>Architecture &amp; elevations</h4><p>3D massing for basement + ground + 5 floors, and the choice of elevation design for both road faces.</p></li>
+        <li><span class="status">Upcoming</span><h4>Structural design</h4><p>Civil and structural design for the full building, with independent checks.</p></li>
+        <li><span class="status">Upcoming</span><h4>DHA approval</h4><p>Submitting the drawings and getting DHA sign-off.</p></li>
+        <li><span class="status">Upcoming</span><h4>Construction</h4><p>Excavation, basement, structure, finishing and handover.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--brass)">Contact</div>
+      <h2>Interested in a space?</h2>
+      <p class="intro">Send us your details and we'll get in touch about retail and office space in Gilanis Plaza.</p>
+
+      <div class="grid g2">
+        <form id="enquiry">
+          <div><label for="n">Name</label><input id="n" name="name" required></div>
+          <div><label for="p">Phone</label><input id="p" name="phone" type="tel" required></div>
+          <div><label for="i">Interested in</label>
+            <select id="i" name="interest">
+              <option>Ground floor retail</option>
+              <option>1st floor shop / office</option>
+              <option>Upper floor office</option>
+              <option>General enquiry</option>
+            </select></div>
+          <div><label for="m">Message</label><textarea id="m" name="message"></textarea></div>
+          <button type="submit" class="btn primary">Send enquiry</button>
+          <p class="form-note" id="formNote">Your enquiry opens as a WhatsApp message to our team.</p>
+        </form>
+
+        <div class="contact-lines">
+          <p><b>Phone / WhatsApp</b><a href="https://wa.me/923215953906">0321 5953906</a></p>
+          <p><b>Site</b>Corner Plot 1, Street 2A, DHA Phase V, Islamabad</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> Gilanis Plaza. All rights reserved.</span>
+    <span>DHA Phase V, Islamabad</span>
+  </div>
+</footer>
+
+<script>
+  // ==== EDIT THIS: your WhatsApp number in international format, digits only (e.g. 923001234567) ====
+  var WHATSAPP_NUMBER = "923215953906";
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('#menu a').forEach(function(a){
+    a.addEventListener('click', function(){ document.getElementById('menu').classList.remove('open'); });
+  });
+
+  document.getElementById('enquiry').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target;
+    var text = "Gilanis Plaza enquiry\n" +
+      "Name: " + f.name.value + "\n" +
+      "Phone: " + f.phone.value + "\n" +
+      "Interested in: " + f.interest.value + "\n" +
+      (f.message.value ? "Message: " + f.message.value : "");
+    var note = document.getElementById('formNote');
+    if (!WHATSAPP_NUMBER) {
+      note.textContent = "Thanks! (The site owner still needs to add a WhatsApp number before enquiries can be sent.)";
+      return;
+    }
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
+  });
+</script>
+</body>
+</html>
