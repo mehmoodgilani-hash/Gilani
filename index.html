@@ -121,6 +121,7 @@
     <ul id="menu">
       <li><a href="#about">The Building</a></li>
       <li><a href="#spaces">Spaces</a></li>
+      <li><a href="#model">3D Model</a></li>
       <li><a href="#location">Location</a></li>
       <li><a href="#progress">Progress</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -294,6 +295,36 @@
       <p class="form-note" style="margin-top:18px">A basement level is also planned. Its use and area will be confirmed with the structural design.</p>
     </div>
   </section>
+
+  <!-- 3D MODEL -->
+  <section id="model" style="background:var(--ink);color:#fff">
+    <div class="wrap" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center">
+      <div>
+        <div class="eyebrow">3D Model</div>
+        <h2>See inside every floor.</h2>
+        <p class="intro" style="color:rgba(255,255,255,.75)">An interactive see-through model built from the architect's master plans. Turn it, spread the floors apart, open any level to see its rooms and sizes, and switch between the two apartment layouts.</p>
+        <div class="cta">
+          <a href="/xray-model.html" class="btn primary">Open the 3D model</a>
+        </div>
+        <p class="form-note" style="color:rgba(255,255,255,.55);margin-top:14px">Works on phone and computer. Drag to turn, pinch to zoom.</p>
+      </div>
+      <a href="/xray-model.html" aria-label="Open the 3D model" style="display:block;background:#030d18;border:1px solid rgba(111,227,255,.25);border-radius:var(--radius);padding:20px">
+        <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+          <g fill="none" stroke="#6fe3ff" stroke-opacity=".7">
+            <path d="M60 230 L180 250 L260 215 L140 195 Z"/>
+            <path d="M60 230 L60 40 M180 250 L180 60 M260 215 L260 25 M140 195 L140 10" stroke-opacity=".35"/>
+            <path d="M60 40 L180 60 L260 25 L140 10 Z"/>
+            <path d="M60 200 L180 220 L260 185 M60 170 L180 190 L260 155 M60 140 L180 160 L260 125 M60 110 L180 130 L260 95 M60 75 L180 95 L260 60" stroke-opacity=".45"/>
+          </g>
+          <path d="M70 226 L130 236 L130 214 L70 204 Z" fill="#39c6ff" fill-opacity=".35"/>
+          <path d="M150 216 L190 196 L190 176 L150 196 Z" fill="#ffc94a" fill-opacity=".45"/>
+          <path d="M70 136 L120 144 L120 124 L70 116 Z M128 146 L170 152 L170 132 L128 126 Z" fill="#b48cff" fill-opacity=".4"/>
+          <rect x="196" y="100" width="18" height="24" fill="#ff7a3d" fill-opacity=".7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+  <style>@media(max-width:860px){#model .wrap{grid-template-columns:1fr!important}}</style>
 
   <!-- LOCATION -->
   <section id="location" class="loc">
