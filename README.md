@@ -12,3 +12,8 @@ Website for **Gilanis Plaza**, a basement + ground + 5 storey commercial buildin
 ## Publishing free with GitHub Pages
 Repo **Settings → Pages → Source: Deploy from a branch → `main` / root**. The site will be live at
 `https://mehmoodgilani-hash.github.io/Gilani/`.
+
+## Do not delete
+
+- `googlef31acb621751a124.html` (root) keeps Google Search Console verification for https://gilaniplaza.vercel.app/. Removing it loses verification.
+- `robots.txt` and `sitemap.xml` (root) are used by Google and Bing.
