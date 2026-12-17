@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gilanis Plaza – Structure design</title>
+<meta name="claude:search" content="Interactive 3D model of a basement plus ground plus five storey commercial building structure, from bored piles and raft through RCC columns, beams, slabs and lift core to the mumty and water tank. Rotate it, isolate floors, toggle parts and hover members for sizes and reinforcement. Includes a column-layout reassessment, plan, and column, beam and pile schedules, like a structural engineer's frame model and drawing sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:#4fb3e8;--or:#ff7a1a;--mute:light-dark(#5a6b80,#9fb2c6);--line:light-dark(#d8e2ec,#22344a);--card:light-dark(#f3f8fc,#112236)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,4.5vw,44px)}h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--sky);color:#10223a;padding:22px 0 18px}
+.top p{margin:8px 0 0;max-width:72ch}
+.figs{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}
+.figs b{display:block;font:600 26px/1 Outfit,sans-serif}.figs span{font-size:13px}
+</style>
+<header class="top"><div class="wrap">
+<p style="margin:0 0 10px;font-size:14px"><a href="/" style="color:#10223a;font-weight:600">← Gilanis Plaza home</a></p>
+<h1>Nine columns run straight from the raft to the mumty, and the chamfered corner stays column-free</h1>
+<p>Rev B of your column set (C-01 Rev A, elevations Rev A3). No column moves or steps between floors. The corner is carried by two crossing cantilever beams, and the 16 piles now sit under the columns and the lift core.</p>
+<div class="figs">
+<div><b>9 + core</b><span>columns, raft to roof</span></div>
+<div><b>11′-2″</b><span>longest corner cantilever (from B1)</span></div>
+<div><b>16 piles</b><span>max 97 t gravity, 111 t with earthquake</span></div>
+<div><b>+79 ft</b><span>mumty roof; water tank to +85</span></div>
+</div>
+</div></header>
+
+<style>
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 260px;border-bottom:1px solid var(--line)}
+#stage{position:relative;height:min(80vh,760px);min-height:440px;background:light-dark(#eef5fb,#0e1d31)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#tip{position:absolute;pointer-events:none;background:#10223a;color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;display:none;max-width:250px;line-height:1.35}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:20px;text-align:center}
+.panel{padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--card)}
+.panel h3{font:600 15px/1.2 Inter,sans-serif;margin:0 0 4px}
+.panel label{display:flex;align-items:center;gap:10px;min-height:34px;cursor:pointer}
+.panel input[type=checkbox]{width:20px;height:20px;accent-color:var(--or)}
+select,button{font:16px Inter,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:820px){.viewer{grid-template-columns:minmax(0,1fr)}#stage{height:64vh}}
+</style>
+<section class="viewer">
+<div id="stage"><div id="load">Loading 3D model…</div><div id="tip"></div></div>
+<div class="panel">
+<div><h3>Show</h3>
+<label><input type="checkbox" id="tPile" checked> Piles</label>
+<label><input type="checkbox" id="tRaft" checked> Raft</label>
+<label><input type="checkbox" id="tWall" checked> Basement walls</label>
+<label><input type="checkbox" id="tCol" checked> Columns</label>
+<label><input type="checkbox" id="tBeam" checked> Beams</label>
+<label><input type="checkbox" id="tSlab"> Slabs</label>
+<label><input type="checkbox" id="tCore" checked> Lift core, mumty, tank</label>
+<label><input type="checkbox" id="tLab" checked> Grid and level labels</label></div>
+<div><h3>Up to level</h3><select id="upTo" aria-label="Show structure up to level"></select></div>
+<div><h3>View</h3><div class="views"><button id="v3d">3D</button><button id="vTop">Top</button><button id="vFront">Street 2A</button><button id="vSide">Comm. Rd 1</button></div></div>
+<p class="hint">Drag to rotate, scroll or pinch to zoom, right-drag to pan. Hover or tap a member for its size and bars.</p>
+</div>
+</section>
+
+<style>
+.sec{padding:34px 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#plan{width:100%;height:auto;display:block;background:var(--card);border-radius:10px}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.k{background:#d9f0fb;color:#0b4a6e}.c{background:#ffe2cc;color:#8a3a00}
+</style>
+<section class="sec"><div class="wrap">
+<h2>Reassessment of your column layout</h2>
+<p style="margin:0 0 14px;max-width:75ch">The nine positions work for both the façade and the structure, so none of them move. The changes are to sizes, beams and piles so that the column-free corner and the straight piers can be built.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Item</th><th>Decision</th><th>Why: aesthetics</th><th>Why: structure</th></tr></thead>
+<tbody id="reT"></tbody></table></div>
+</div></section>
+
+<section class="sec"><div class="wrap two">
+<div>
+<h2>Typical floor framing</h2>
+<svg id="plan" role="img" aria-label="Typical floor framing plan with grids A to D and 1 to 4, columns, beams, piles and lift core"></svg>
+<p class="note">Solid outline: plot and basement. Purple dashed: 1st floor to roof outline (LOP projections). Green: column-free chamfered GF entrance. Dashed circles: the 16 piles under the raft. Beam colours match the beam schedule.</p>
+</div>
+<div>
+<h2>Levels</h2>
+<div class="scroll"><table>
+<thead><tr><th>Level</th><th>Top (ft, GF = 0)</th><th>Storey</th></tr></thead>
+<tbody id="levT"></tbody></table></div>
+<p class="note">From elevations E-01/E-02: GF 14 ft, upper floors 11 ft, roof +69 ft. That is basement + ground + 5 floors with apartments on the 4th and 5th. The design report assumed B + G + 6, so please confirm the floor count.</p>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Column schedule</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Column</th><th>Centre (x, y) ft</th><th>Size, raft to top (in)</th><th>Bars, raft to 3F floor</th><th>Bars, 3F floor to top</th><th>Runs to</th><th>Service load at raft</th></tr></thead>
+<tbody id="colT"></tbody></table></div>
+<p class="note">The first dimension is along x (Street 2A) and the second along y (Comm. Rd 1). Every column keeps the same size from the raft to its top, so the stone piers read as one straight line. Only the bars reduce above the 3rd floor. Ties: #4 hoops with crossties @ 4 in for 24 in from each beam face and through the joints, @ 6 in elsewhere. Bars lap in the middle half of each storey.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Beam schedule</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type</th><th>Size (b × d)</th><th>Where</th><th>Top bars</th><th>Bottom bars</th><th>Stirrups</th></tr></thead>
+<tbody id="beamT"></tbody></table></div>
+<p class="note">All beams are flush with the 6 in slab top. The GF level (basement roof) has no projections; its slab edges bear on the 12 in basement walls.</p>
+</div></section>
+
+<section class="sec"><div class="wrap two">
+<div>
+<h2>Piles under the columns</h2>
+<p style="margin:0 0 12px">There are still 16 piles of 30 in, each 47 ft long with 13 ft in shale. They now cluster under the columns and the lift core. Each is at least 2.5 ft from the plot line and 7.5 ft from the next.</p>
+<div class="scroll"><table>
+<thead><tr><th>Pile</th><th>x, y (ft)</th><th>Serves</th><th>Gravity load (t)</th></tr></thead>
+<tbody id="pileT"></tbody></table></div>
+</div>
+<div>
+<h2>Checks</h2>
+<div class="scroll"><table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Total on piles (B + G + 5 + mumty + tank)</td><td>14,009 kN ≈ 1,428 t</td></tr>
+<tr><td>Heaviest pile, gravity (rigid 3 ft raft)</td><td>97 t of 110 t: OK</td></tr>
+<tr><td>Base shear (SDC D, R = 8, T ≈ 0.72 s, Cs = 0.108)</td><td>≈ 824 kN</td></tr>
+<tr><td>Corner pile with earthquake, D + 0.75L + 0.525E</td><td>≈ 111 t of 146 t: OK</td></tr>
+<tr><td>Uplift, 0.6D − 0.7E</td><td>≈ 8 t tension on the SE pile: full-length steel, OK</td></tr>
+<tr><td>Corner cantilever B1-south, 15 × 30 in, 5 #8 top</td><td>Mu ≈ 455 kN·m vs φMn ≈ 590 kN·m: OK</td></tr>
+<tr><td>Heaviest column C3, 24 × 18 in, 12 #8</td><td>188 t service, ≈ 2,500 kN factored vs φPn,max ≈ 4,700 kN: OK</td></tr>
+</tbody></table></div>
+<p class="note">Torsion, drift and strong-column / weak-beam checks need the ETABS model, because the lift core sits at the back right. Preliminary design: a PEC-registered engineer must check and sign it.</p>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>For the architect</h2>
+<ul style="margin:0;padding-left:20px;max-width:80ch">
+<li>Stone piers 2 ft wide on A2, A3 (Street 2A) and B1, C1 (Comm. Rd 1), 18 in on A4 and D1. Centre each pier on its column.</li>
+<li>The corner cantilever beams are 30 in deep. Hide them in the stone floor bands at the corner lantern.</li>
+<li>Keep the plan adjustments from your C-02: move the GF hall door off C3, shift the side-entry steps clear of C1, and add a wall or cupboard on the A3 line in the apartments.</li>
+<li>The mumty walls stand on D1, C1, C3 and the lift core, so the mumty covers the stair and lift lobby (x 0.75 to 26 ft, y 18 to 29.25 ft).</li>
+</ul>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const xr=y=>34-4*y/30;
+const XE=-2.25,YE=-2.6;                       /* upper-floor faces (LOP projections) */
+const LV=[['Raft top / basement',-11],['GF',0],['1F',14],['2F',25],['3F',36],['4F',47],['5F',58],['Roof',69],['Mumty roof',79],['Tank top',85]];
+const FL=[['GF',0],['1F',14],['2F',25],['3F',36],['4F',47],['5F',58],['Roof',69]];
+const SPLIT=36;
+const COLS=[
+ ['A2',7.0,1.85,24,18,'12 #8','8 #8',69,106.1,'End of chamfer; anchors the west corner cantilever'],
+ ['A3',17.0,1.85,24,18,'12 #8','8 #7',69,142.9,'Street 2A pier, grid 3'],
+ ['A4',32.91,1.85,18,18,'8 #8','8 #7',69,90.9,'East end pier on Street 2A'],
+ ['B1',0.75,8.6,18,24,'12 #8','8 #8',69,86.1,'North end of chamfer; anchors the south corner cantilever'],
+ ['C1',0.75,18.0,15,24,'8 #8','8 #7',79,107.2,'Comm. Rd 1 pier, up to mumty'],
+ ['C3',17.0,18.0,24,18,'12 #8','8 #8',79,188.5,'Interior, hall back wall, up to mumty'],
+ ['C4',30.58,18.0,15,24,'8 #8','8 #7',69,96.0,'East party wall'],
+ ['D1',0.75,29.25,18,18,'8 #7','8 #6',79,77.6,'Back corner by the stair, up to mumty'],
+ ['D4',28.96,29.25,18,18,'8 #7','8 #6',69,27.2,'Back east corner']];
+const CP={};for(const c of COLS)CP[c[0]]=[c[1],c[2]];
+const core={x0:17.35,x1:26.0,y0:23.55,y1:29.25,t:10/12};
+const BT={
+ CB:{b:15,d:30,col:'#c9541a',where:'Corner cantilevers: A2 west 9′-3″ and B1 south 11′-2″, with backspans A2–A3 and B1–C1; 1F to roof',top:'5 #8 through cantilever and backspan',bot:'3 #8',st:'#4 two-leg @ 4 in full length'},
+ B2:{b:15,d:24,col:'#ff7a1a',where:'Long spans about 16 ft: A3–A4, C1–C3, A3–C3, A4–C4, D1–core; mumty C1–C3, D1–core',top:'2 #7 through + 2 #7 over supports',bot:'3 #7',st:'#3 two-leg @ 4 in for 4 ft at ends, @ 8 in mid'},
+ B1:{b:12,d:24,col:'#f2a55c',where:'Frame spans up to about 11 ft: C1–D1, C3–C4, C4–D4, C3–core, core–D4; A2–A3 and B1–C1 at GF',top:'3 #6 through + 2 #6 over supports',bot:'3 #6',st:'#3 two-leg @ 4 in for 4 ft at ends, @ 8 in mid'},
+ B4:{b:12,d:24,col:'#a8441a',where:'Façade cantilevers: A2, A3, A4 south (4′-5″), C1, D1 west (3′-0″); 1F to roof',top:'4 #6, run 5 ft into the back span',bot:'2 #6',st:'#3 two-leg @ 4 in'},
+ DB:{b:12,d:24,col:'#7a2f10',where:'Diagonal corner beam A2–B1 (9′-2″) at 1F, over the chamfered entrance',top:'3 #6',bot:'3 #6',st:'#3 two-leg @ 5 in'},
+ SB:{b:12,d:20,col:'#ffd2a8',where:'Secondary beams: row B (B1 to grid 4) and grid 2 (A2 to row C); every level',top:'3 #6 over supports, 2 #6 through',bot:'3 #6',st:'#3 two-leg @ 6 in'},
+ B3:{b:9,d:18,col:'#ffe7cf',where:'Edge beams along the projected façade, x = −2′-3″ and y = −2′-7″; 1F to roof',top:'2 #5',bot:'2 #5',st:'#3 two-leg @ 6 in'}};
+const P=id=>CP[id];
+const yB=8.6,x4B=32.91-(32.91-30.58)*(yB-1.85)/(18-1.85);
+const frame=[ /* [type at GF, type upper, a, b, name] */
+ ['B1','CB',P('A2'),P('A3'),'A2–A3'],['B2','B2',P('A3'),P('A4'),'A3–A4'],
+ ['B1','CB',P('B1'),P('C1'),'B1–C1'],['B1','B1',P('C1'),P('D1'),'C1–D1'],
+ ['B2','B2',P('C1'),P('C3'),'C1–C3'],['B1','B1',P('C3'),P('C4'),'C3–C4'],
+ ['B2','B2',P('A3'),P('C3'),'A3–C3 (grid 3)'],['B1','B1',P('C3'),[17.0,core.y0],'C3–lift core'],
+ ['B2','B2',P('A4'),P('C4'),'A4–C4 (grid 4)'],['B1','B1',P('C4'),P('D4'),'C4–D4'],
+ ['B2','B2',P('D1'),[core.x0,core.y1],'D1–lift core'],['B1','B1',[core.x1,core.y1],P('D4'),'lift core–D4'],
+ ['SB','SB',P('B1'),[x4B,yB],'Row B secondary'],['SB','SB',P('A2'),[7.0,18.0],'Grid 2 secondary']];
+const upper=[
+ ['CB',P('A2'),[XE,1.85],'A2 west corner cantilever'],['CB',P('B1'),[0.75,YE],'B1 south corner cantilever'],
+ ['B4',P('A2'),[7.0,YE],'A2 south cantilever'],['B4',P('A3'),[17.0,YE],'A3 south cantilever'],['B4',P('A4'),[32.91,YE],'A4 south cantilever'],
+ ['B4',P('C1'),[XE,18.0],'C1 west cantilever'],['B4',P('D1'),[XE,29.25],'D1 west cantilever'],
+ ['B3',[XE,YE],[XE,29.25],'West edge beam (Comm. Rd 1 face)'],['B3',[XE,YE],[xr(YE)-0.4,YE],'South edge beam (Street 2A face)']];
+const mumty=[['B2',P('C1'),P('C3'),'Mumty C1–C3'],['B2',P('D1'),[core.x0,core.y1],'Mumty D1–core'],['B1',P('C1'),P('D1'),'Mumty C1–D1'],['B1',P('C3'),[17.0,core.y0],'Mumty C3–core']];
+const PILES=[[7.0,2.5,'A2',95.6],[14.5,2.5,'A3',91.3],[22.0,2.5,'A3',87.1],[31.0,2.5,'A4',81.9],[2.5,9.5,'B1',97.4],[10,10,'Raft, hall',93.1],[18,10,'Raft, hall',88.5],[26,10,'Raft, hall',84.0],[2.5,18,'C1',96.4],[13.25,18,'C3',90.3],[20.75,18,'C3',86.1],[29.0,18,'C4',81.4],[2.5,27.5,'D1',95.4],[10,27.5,'Stair, north wall',91.1],[18.5,27.0,'Lift core',86.4],[26.0,27.0,'Lift core, D4',82.1]];
+const RE=[
+ ['Nine columns + lift core, same positions raft to roof','Keep','Piers stay in the bays drawn in E-01 / E-02','No transfer girders; loads go straight down'],
+ ['No column at the chamfered corner','Keep','Column-free entrance and corner lantern','Two 15 × 30 in cantilevers (A2 west 9′-3″, B1 south 11′-2″) cross at the corner and carry it, with a diagonal beam A2–B1 at 1F'],
+ ['A2 and B1 sizes','Change: 18 × 18 → 24 × 18 / 18 × 24','2 ft piers frame the chamfer, as your C-03 suggests','They hold the corner cantilevers back; the deeper side resists the unbalanced moment'],
+ ['C3 size','Change: 24 × 15 → 24 × 18','Interior, hidden in the hall back wall','Heaviest column, 188 t'],
+ ['Column size up the height','Change: constant from raft to top','Stone piers read as one straight line to the roof blade','Only the bars step down above the 3rd floor'],
+ ['Hall bays of about 16 × 16 ft','Change: add secondary beams on row B and grid 2','No new columns; interiors unchanged','Slab panels at most 10 × 16 ft for a 6 in slab; A2 is tied north to row C'],
+ ['Lift core','Change: 10 in RC shear walls, raft to mumty','None','Gives lateral stiffness; because it sits at the back right, the front frames carry the larger columns to balance torsion'],
+ ['Extra shear walls on the party walls','Do not add','None','They would pull stiffness further to the back and make torsion worse'],
+ ['Piles','Change: move from a uniform 4 × 4 grid to under the columns and core','None','Shorter load path through the raft; max 97 t per pile']];
+
+/* tables */
+document.getElementById('reT').innerHTML=RE.map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="tag ${r[1].startsWith('Keep')?'k':'c'}">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+document.getElementById('levT').innerHTML=LV.map((l,i)=>`<tr><td>${l[0]}</td><td>${l[1]>0?'+':''}${l[1]}</td><td>${i?(l[1]-LV[i-1][1])+' ft':'Raft 3 ft, bottom −14'}</td></tr>`).join('');
+document.getElementById('colT').innerHTML=COLS.map(c=>`<tr><td><b>${c[0]}</b><br><span class="note" style="margin:0">${c[9]}</span></td><td>${c[1]}, ${c[2]}</td><td>${c[3]} × ${c[4]}</td><td>${c[5]}</td><td>${c[6]}</td><td>${c[7]===79?'Mumty roof +79':'Roof +69'}</td><td>${c[8]} t</td></tr>`).join('');
+document.getElementById('beamT').innerHTML=Object.entries(BT).map(([k,b])=>`<tr><td><span class="sw" style="background:${b.col}"></span><b>${k}</b></td><td>${b.b} × ${b.d} in</td><td>${b.where}</td><td>${b.top}</td><td>${b.bot}</td><td>${b.st}</td></tr>`).join('');
+document.getElementById('pileT').innerHTML=PILES.map((p,i)=>`<tr><td>P${i+1}</td><td>${p[0]}, ${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td></tr>`).join('');
+
+/* plan */
+{
+const s=[],Y=y=>-y,poly=pts=>pts.map(p=>`${p[0]},${Y(p[1])}`).join(' ');
+s.push(`<polygon points="${poly([[XE,YE],[xr(YE),YE],[30,30],[XE,30]])}" fill="none" stroke="#8a6bd1" stroke-width=".2" stroke-dasharray=".7 .5"/>`);
+s.push(`<polygon points="${poly([[0,0],[34,0],[30,30],[0,30]])}" fill="none" stroke="currentColor" stroke-width=".3"/>`);
+s.push(`<line x1="0.4" y1="${Y(7.8)}" x2="6.2" y2="${Y(1.0)}" stroke="#2e9e5b" stroke-width=".6"/><text x="0.6" y="${Y(3.0)}" font-size="0.95" fill="#2e9e5b">Entrance</text>`);
+for(const p of PILES)s.push(`<circle cx="${p[0]}" cy="${Y(p[1])}" r="1.25" fill="none" stroke="#8aa0b6" stroke-width=".14" stroke-dasharray=".4 .3"/>`);
+s.push(`<rect x="${core.x0}" y="${Y(core.y1)}" width="${core.x1-core.x0}" height="${core.y1-core.y0}" fill="#4fb3e8" fill-opacity=".18" stroke="#4fb3e8" stroke-width=".7"/><text x="${(core.x0+core.x1)/2}" y="${Y(25.7)}" font-size="1.2" text-anchor="middle" fill="currentColor">Lift core</text>`);
+const ln=(t,a,b)=>s.push(`<line x1="${a[0]}" y1="${Y(a[1])}" x2="${b[0]}" y2="${Y(b[1])}" stroke="${BT[t].col}" stroke-width="${BT[t].b/22}"/>`);
+for(const f of frame)ln(f[1],f[2],f[3]);for(const u of upper)ln(u[0],u[1],u[2]);ln('DB',P('A2'),P('B1'));
+for(const c of COLS){const lx=c[3]/12,ly=c[4]/12;s.push(`<rect x="${c[1]-lx/2}" y="${Y(c[2])-ly/2}" width="${lx}" height="${ly}" fill="#d9342b" stroke="#10223a" stroke-width=".1"/><text x="${c[1]+1.3}" y="${Y(c[2])-1.1}" font-size="1.15" font-weight="600" fill="currentColor">${c[0]}</text>`)}
+const bub=(t,x,y)=>s.push(`<circle cx="${x}" cy="${y}" r="1.2" fill="none" stroke="#2f6fb5" stroke-width=".15"/><text x="${x}" y="${y+.42}" font-size="1.2" text-anchor="middle" fill="#2f6fb5">${t}</text>`);
+bub('1',0.75,4.8);bub('2',7,4.8);bub('3',17,4.8);bub('4',33.4,4.8);
+for(const[r,y]of[['A',1.85],['B',8.6],['C',18],['D',29.25]])bub(r,-4.8,Y(y));
+s.push(`<text x="17" y="7.9" font-size="1.15" text-anchor="middle" fill="var(--mute)">Street 2A (front, 34 ft)</text><text x="-7.2" y="${Y(15)}" font-size="1.15" text-anchor="middle" fill="var(--mute)" transform="rotate(-90 -7.2 ${Y(15)})">Comm. Road 1</text>`);
+const svg=document.getElementById('plan');svg.setAttribute('viewBox','-8.6 -31.5 45 40.5');svg.innerHTML=s.join('');
+}
+
+/* 3D */
+const sel=document.getElementById('upTo');sel.innerHTML=LV.slice(1).map(l=>`<option value="${l[1]}">${l[0]}</option>`).join('');sel.value='85';
+const stage=document.getElementById('stage'),tip=document.getElementById('tip');
+if(!window.THREE||!THREE.OrbitControls){document.getElementById('load').textContent='The 3D library could not load here. The plan and schedules below are complete.'}
+else{
+document.getElementById('load').remove();
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(renderer.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.5,3000),ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8899aa,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(60,140,50);scene.add(dl);
+const G={};for(const k of['pile','raft','wall','col','beam','slab','core','lab']){G[k]=new THREE.Group();scene.add(G[k])}
+const V=(x,y,z)=>new THREE.Vector3(x,z,-y);const mats={};const M=(c,o=1)=>mats[c+o]||(mats[c+o]=new THREE.MeshLambertMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o>=1}));
+const picks=[];const edge=new THREE.LineBasicMaterial({color:0x10223a,transparent:true,opacity:.22});
+function box(g,cx,cy,z0,z1,lx,ly,color,info,rot=0,op=1){const m=new THREE.Mesh(new THREE.BoxGeometry(lx,z1-z0,ly),M(color,op));m.position.copy(V(cx,cy,(z0+z1)/2));m.rotation.y=rot;m.userData={info,top:z1,bot:z0};g.add(m);if(info)picks.push(m);if(op>=.5)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),edge));return m}
+function plate(g,pts,z0,z1,color,op,info){const sh=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1])));const geo=new THREE.ExtrudeGeometry(sh,{depth:z1-z0,bevelEnabled:false});geo.rotateX(-Math.PI/2);geo.translate(0,z0,0);const m=new THREE.Mesh(geo,M(color,op));m.userData={info,top:z1,bot:z0};g.add(m);if(info)picks.push(m);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),edge));return m}
+function seg(g,a,b,z0,z1,th,color,info,op=1){const dx=b[0]-a[0],dy=b[1]-a[1];return box(g,(a[0]+b[0])/2,(a[1]+b[1])/2,z0,z1,Math.hypot(dx,dy),th,color,info,Math.atan2(dy,dx),op)}
+const PLOT=[[0,0],[34,0],[30,30],[0,30]],UP=[[XE,YE],[xr(YE),YE],[30,30],[XE,30]];
+/* piles */
+for(const[i,p]of PILES.entries()){const m=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,47,20),M('#b8c4d0',.7));m.position.copy(V(p[0],p[1],-14-23.5));m.userData={info:`<b>Pile P${i+1}</b> under ${p[2]}<br>30 in dia, 47 ft, ≥ 13 ft into shale<br>10 #8, #4 spiral @ 3½ in / 6 in<br>Gravity load ${p[3]} t of 110 t`,top:-14,bot:-61};G.pile.add(m);picks.push(m)}
+/* raft and basement walls */
+plate(G.raft,PLOT,-14,-11,'#9aa8b6',.9,'<b>Raft</b> 3 ft thick, 4,000 psi<br>Bottom #7 @ 7 in, top #6 @ 7 in both ways<br>Top −11 ft (basement floor)');
+{const w=[[0.5,0.5],[33.43,0.5],[29.5,29.5],[0.5,29.5]];for(let i=0;i<4;i++)seg(G.wall,w[i],w[(i+1)%4],-11,0,1,'#c7d2dc','<b>Basement wall</b> 12 in RCC<br>#5 @ 8 in vertical, #4 @ 10 in horizontal, each face',.55)}
+/* columns */
+for(const c of COLS){for(const[z0,z1,bars,lab]of[[-11,SPLIT,c[5],'Raft to 3F floor'],[SPLIT,c[7],c[6],'3F floor to '+(c[7]===79?'mumty roof':'roof')]]){
+ box(G.col,c[1],c[2],z0,z1,c[3]/12,c[4]/12,'#d9342b',`<b>Column ${c[0]}</b> ${c[3]} × ${c[4]} in<br>${lab}: ${bars}<br>#4 hoops + crossties @ 4 / 6 in<br>Load at raft ${c[8]} t (service)`)}}
+/* beams */
+const bm=(t,a,b,z,n,lvl)=>{const d=BT[t];seg(G.beam,a,b,z-d.d/12,z,d.b/12,d.col,`<b>${t} beam</b>, ${lvl}<br>${n}<br>${d.b} × ${d.d} in · top ${d.top} · bottom ${d.bot}<br>${d.st}`)};
+for(const[lv,z]of FL){const up=lv!=='GF';for(const f of frame)bm(up?f[1]:f[0],f[2],f[3],z,f[4],lv);if(up)for(const u of upper)bm(u[0],u[1],u[2],z,u[3],lv);if(lv==='1F')bm('DB',P('A2'),P('B1'),z,'Diagonal A2–B1 over the chamfer',lv);
+ plate(G.slab,up?UP:PLOT,z-0.5,z,'#e9eef3',.35,`<b>${lv} slab</b> 6 in two-way<br>#4 @ 9 in bottom both ways, #4 @ 9 in top at supports`)}
+for(const m of mumty)bm(m[0],m[1],m[2],79,m[3],'Mumty roof');
+plate(G.slab,[[0.75,18],[26,18],[26,29.25],[0.75,29.25]],78.5,79,'#e9eef3',.35,'<b>Mumty roof slab</b> 6 in');
+/* core, mumty walls, tank */
+{const c=core,ws=[[[c.x0,c.y0],[c.x1,c.y0]],[[c.x0,c.y1],[c.x1,c.y1]],[[c.x0,c.y0],[c.x0,c.y1]],[[c.x1,c.y0],[c.x1,c.y1]]];
+ for(const w of ws)seg(G.core,w[0],w[1],-11,79,c.t,'#4fb3e8','<b>Lift core</b> 10 in RC shear walls, raft to mumty<br>#5 @ 10 in each way, each face; boundary bars 4 #6 at corners',.45);
+ for(const w of ws)seg(G.core,w[0],w[1],79,85,0.67,'#2f8fc4','<b>Overhead water tank</b> on the lift core<br>8 in walls and base, 5 in top; about 2,000 gal',.7);
+ for(const w of[[[0.75,18],[17,18]],[[0.75,18],[0.75,29.25]],[[0.75,29.25],[17.35,29.25]]])seg(G.core,w[0],w[1],69,78.5,0.75,'#dfe6ec','<b>Mumty wall</b> 9 in brick between D1, C1, C3 and the core',.35)}
+/* labels */
+function label(t,x,y,z,size=2.2,color='#10223a'){const cv=document.createElement('canvas'),ctx=cv.getContext('2d');cv.width=320;cv.height=96;ctx.font='600 52px Outfit, sans-serif';ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,160,48);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));sp.scale.set(size*3.33,size,1);sp.position.copy(V(x,y,z));sp.userData={top:z,bot:z};G.lab.add(sp)}
+for(const c of COLS)label(c[0],c[1],c[2],c[7]+3,2.2,'#b3261e');
+for(const[t,x]of[['1',0.75],['2',7],['3',17],['4',33.4]])label(t,x,-8,-11,2.6,'#2f6fb5');
+for(const[t,y]of[['A',1.85],['B',8.6],['C',18],['D',29.25]])label(t,-8,y,-11,2.6,'#2f6fb5');
+for(const[n,z]of LV)if(n!=='Tank top')label(n.replace(' / basement',''),-14,31,z,1.7);
+/* views */
+const tgt=V(16,14,24);
+function view(k){const p={v3d:V(-62,-70,62),vTop:V(16.01,14,230),vFront:V(16,-170,30),vSide:V(-170,14,30)}[k];cam.position.copy(p);ctl.target.copy(k==='vTop'?V(16,14,0):tgt);ctl.update()}
+view('v3d');for(const k of['v3d','vTop','vFront','vSide'])document.getElementById(k).addEventListener('click',()=>view(k));
+const map={tPile:'pile',tRaft:'raft',tWall:'wall',tCol:'col',tBeam:'beam',tSlab:'slab',tCore:'core',tLab:'lab'};
+for(const id in map){const el=document.getElementById(id),f=()=>G[map[id]].visible=el.checked;el.addEventListener('change',f);f()}
+function clip(){const lim=+sel.value;for(const k of['col','beam','slab','core','lab','wall'])for(const o of G[k].children){const u=o.userData;if(k==='col'||(k==='core'&&u.top-u.bot>20)){o.visible=u.bot<lim;if(o.visible){const top=Math.min(u.top,lim);o.scale.y=(top-u.bot)/(u.top-u.bot);o.position.y=(u.bot+top)/2}}else o.visible=u.top<=lim+0.01}}
+sel.addEventListener('change',clip);clip();
+const rc=new THREE.Raycaster(),mv=new THREE.Vector2();
+function pick(ev){const r=renderer.domElement.getBoundingClientRect();mv.x=((ev.clientX-r.left)/r.width)*2-1;mv.y=-((ev.clientY-r.top)/r.height)*2+1;rc.setFromCamera(mv,cam);
+ const hit=rc.intersectObjects(picks.filter(p=>p.visible&&p.parent.visible),false)[0];
+ if(hit){tip.innerHTML=hit.object.userData.info;tip.style.display='block';tip.style.left=Math.min(ev.clientX-r.left+14,r.width-260)+'px';tip.style.top=Math.max(ev.clientY-r.top-10,4)+'px'}else tip.style.display='none'}
+renderer.domElement.addEventListener('pointermove',pick);renderer.domElement.addEventListener('click',pick);renderer.domElement.addEventListener('pointerleave',()=>tip.style.display='none');
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+(function loop(){ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop)})();
+}
+}
+</script>
+</body>
+</html>
